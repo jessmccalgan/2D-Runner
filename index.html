@@ -57,6 +57,15 @@ function handleComplete(evt,comp) {
 }
 </script>
 <!-- write your code here -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;   /* stops the page scrolling and pushing the game down */
+    background: #000;
+  }
+</style>
 </head>
 <body onload="init();" style="margin:0px;">
 	<div id="animation_container" style="background-color:rgba(255, 255, 255, 1.00); width:1560px; height:720px">
@@ -64,5 +73,12 @@ function handleComplete(evt,comp) {
 		<div id="dom_overlay_container" style="pointer-events:none; overflow:hidden; width:1560px; height:720px; position: absolute; left: 0px; top: 0px; display: block;">
 		</div>
 	</div>
+	<script>
+  window.addEventListener("orientationchange", function () {
+    setTimeout(function () {
+      window.dispatchEvent(new Event("resize"));
+    }, 300);
+  });
+</script>
 </body>
 </html>
