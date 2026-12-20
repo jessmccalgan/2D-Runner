@@ -57,6 +57,8 @@ function handleComplete(evt,comp) {
 }
 </script>
 <!-- write your code here -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body onload="init();" style="margin:0px;">
 	<div id="animation_container" style="background-color:rgba(255, 255, 255, 1.00); width:1560px; height:720px">
@@ -64,5 +66,28 @@ function handleComplete(evt,comp) {
 		<div id="dom_overlay_container" style="pointer-events:none; overflow:hidden; width:1560px; height:720px; position: absolute; left: 0px; top: 0px; display: block;">
 		</div>
 	</div>
+<script>
+function fitGame() {
+  var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  var w = 1280 * s, h = 720 * s;
+  var left = (window.innerWidth - w) / 2;
+  var top = (window.innerHeight - h) / 2;
+  var box = document.getElementById("animation_container");
+  var c = document.getElementById("canvas");
+  box.style.position = "absolute";
+  box.style.left = left + "px";
+  box.style.top = top + "px";
+  box.style.width = w + "px";
+  box.style.height = h + "px";
+  c.style.width = w + "px";
+  c.style.height = h + "px";
+  document.body.style.margin = "0";
+  document.body.style.overflow = "hidden";
+  document.body.style.background = "#000";
+}
+window.addEventListener("resize", fitGame);
+window.addEventListener("orientationchange", function () { setTimeout(fitGame, 300); });
+window.addEventListener("load", fitGame);
+</script>
 </body>
 </html>
