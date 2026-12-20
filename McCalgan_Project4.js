@@ -3,12 +3,12 @@
 var p; // shortcut to reference prototypes
 var lib={};var ss={};var img={};
 lib.ssMetadata = [
-		{name:"McCalgan_Project4_atlas_1", frames: [[0,0,1280,1400]]},
-		{name:"McCalgan_Project4_atlas_2", frames: [[0,0,1280,1400]]},
-		{name:"McCalgan_Project4_atlas_3", frames: [[0,0,1243,1266]]},
-		{name:"McCalgan_Project4_atlas_4", frames: [[0,0,1672,941],[0,943,1536,1024]]},
-		{name:"McCalgan_Project4_atlas_5", frames: [[0,0,1241,1267]]},
-		{name:"McCalgan_Project4_atlas_6", frames: [[1243,706,673,548],[0,1269,526,538],[1243,1256,673,548],[528,1269,526,538],[1243,0,692,704],[0,0,1241,1267]]}
+		{name:"McCalgan_Project4_atlas_1", frames: [[1243,706,673,548],[0,1269,526,538],[1243,1256,673,548],[528,1269,526,538],[1243,0,692,704],[0,0,1241,1267]]},
+		{name:"McCalgan_Project4_atlas_2", frames: [[0,0,1241,1267]]},
+		{name:"McCalgan_Project4_atlas_3", frames: [[0,0,1672,941],[0,943,1536,1024]]},
+		{name:"McCalgan_Project4_atlas_4", frames: [[0,0,1243,1266]]},
+		{name:"McCalgan_Project4_atlas_5", frames: [[0,0,1280,1400]]},
+		{name:"McCalgan_Project4_atlas_6", frames: [[0,0,1280,1400]]}
 ];
 
 
@@ -33,7 +33,7 @@ lib.ssMetadata = [
 
 
 (lib.BackgroundImg = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_4"]);
+	this.initialize(ss["McCalgan_Project4_atlas_3"]);
 	this.gotoAndStop(0);
 }).prototype = p = new cjs.Sprite();
 
@@ -64,28 +64,28 @@ p.nominalBounds = new cjs.Rectangle(0,0,2162,727);
 
 
 (lib.duiker1 = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_6"]);
+	this.initialize(ss["McCalgan_Project4_atlas_1"]);
 	this.gotoAndStop(0);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.duiker2 = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_6"]);
+	this.initialize(ss["McCalgan_Project4_atlas_1"]);
 	this.gotoAndStop(1);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.duiker3 = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_6"]);
+	this.initialize(ss["McCalgan_Project4_atlas_1"]);
 	this.gotoAndStop(2);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.duiker4 = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_6"]);
+	this.initialize(ss["McCalgan_Project4_atlas_1"]);
 	this.gotoAndStop(3);
 }).prototype = p = new cjs.Sprite();
 
@@ -98,7 +98,7 @@ p.nominalBounds = new cjs.Rectangle(0,0,2172,724);
 
 
 (lib.logo = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_6"]);
+	this.initialize(ss["McCalgan_Project4_atlas_1"]);
 	this.gotoAndStop(4);
 }).prototype = p = new cjs.Sprite();
 
@@ -117,7 +117,7 @@ p.nominalBounds = new cjs.Rectangle(0,0,2172,724);
 
 
 (lib.snare3 = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_4"]);
+	this.initialize(ss["McCalgan_Project4_atlas_3"]);
 	this.gotoAndStop(1);
 }).prototype = p = new cjs.Sprite();
 
@@ -136,35 +136,35 @@ p.nominalBounds = new cjs.Rectangle(0,0,2172,724);
 
 
 (lib.tree1 = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_3"]);
+	this.initialize(ss["McCalgan_Project4_atlas_4"]);
 	this.gotoAndStop(0);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Tree2Img = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_1"]);
+	this.initialize(ss["McCalgan_Project4_atlas_6"]);
 	this.gotoAndStop(0);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.Tree3Img = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_5"]);
+	this.initialize(ss["McCalgan_Project4_atlas_2"]);
 	this.gotoAndStop(0);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.TreeSnare2Img = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_6"]);
+	this.initialize(ss["McCalgan_Project4_atlas_1"]);
 	this.gotoAndStop(5);
 }).prototype = p = new cjs.Sprite();
 
 
 
 (lib.TreeSnareImg = function() {
-	this.initialize(ss["McCalgan_Project4_atlas_2"]);
+	this.initialize(ss["McCalgan_Project4_atlas_5"]);
 	this.gotoAndStop(0);
 }).prototype = p = new cjs.Sprite();
 // helper functions:
@@ -359,7 +359,7 @@ if (reversed == null) { reversed = false; }
 
 	// Layer_1
 	this.shape = new cjs.Shape();
-	var sprImg_shape = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_4"],1);
+	var sprImg_shape = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_3"],1);
 	sprImg_shape.onload = function(){
 		this.shape.graphics.bf(sprImg_shape, null, new cjs.Matrix2D(6.61,0,0,8.744,-5156.9,-4801.9)).s().p("EkKbEaHUgsjgCRgozgH8IjkiYQiXAAiWATQjcAdgKjII9ohMIiY6EQCzg7gTiqQgIhLAAhMQByhMA2hqQCllCESlKQAAhMgHhLQgtoSFjkxIAAkvQCpgVBBiAQDYmnCdnqQBdgOBVh3QCnjlAij1UgExglMgKpgh7QABi+gSi8QhKr8E/nDQByAABwgLQGXgmDJDJIL2CXQBFCMBiBCQPuKlNrJ6QBviaAdkmUADVghtgEVgfmQhbgOhghoQifipkFhcQAAl8gKl6UgBTgyEAK8gpMMgBMgtCQgmhMg9gpQg0gjhMAAIhMkwIjkiXQhxAAhMg2Qljj+jWnDQAAhygNhwUgEggo6AUHgSYIAAnHIkvnHQAvkTgNh1QiEyOCtv9QBThWBlhxQEVkxDeniQAmAAAjgKQOrkdSkgJI1ViXUAtzAA6AsRgDSQQgSzkpaPIiYHIIiYCXIBMaFICYEvQBxAmA8BPQA2BJAAByQCWADBBBTQAzBBAmBMQgsC6B4B2IBMBMIAAUJIiYiYIAACYQC/DDBMD4QD6MrkiNmQi9AAi9ALQnrAUkMEQIAAKrUAADAhvACUAfdIDkF7IITDkQAJCNB1BxQJsJRJrFuIF7hMQAohmCMhFQB5g7BPhJINCtCIEwhMIBLjkQDPATBygeQLfjAL9gYIEvjkQC/A1BliKQAxhDAmhLQDLAzBEhiQCwkBE4AAQAmgmAsgbQKXmhIgmsIEwAAQAmhMA9gfQFpi7EqhVICYiYQBMAABBgaQG9i4HcipICYjkQDeADCcibQK1qsRnjiIF8jjQC9AACtg3QEUhVEQikIJfhMQO3kSQAieUApzgGdArfABNUAvXABUAquAKsQCYABB+A4UAdNANHAg1APpQAgCJDDADQB8ACgwChIEvAAQCZCYC2BKQJIDuEnG+IEwAAQFmHWIoG5QAmBxA7BmQDOFhDkFWQAACXAjCQQBiGXD2H/IITF8QAnBmCLBOQBWAwBzgBIBMDkIDkBMQCRE7BoFLUANbAq+gJBApvIiYCYQA2DzgWBXQhZFilCBKIhMEvQjIALhNCcQgqBUAPDNQiOAJh3BoQqpJTu6FhIiYDkIkvBMQAWDajbBXQpeDxmbFsQgmAAgdAQQsAG0qqL6IhMEvQqaFbpvIzUgyeAQ/g2IAD+UhaxAGrhWtgSJQwpl7s/oTUgkJgMqgdDgZRQhyAAhUgyQhqhAhLhyQpgi7l6nwQoRh/kynfIjjhMIiYjkQuzr1qGr4QhNiXhniCQgvg8hMgmQgBiwiXh/Qj/jYgwjwIjkhLIkvkwIpfBMQAPDNiIBNQhqA8hNBxMAAAAr3IEwJeQByBNB9AnQO1ErOoFYIAAY5QgmAmgYAtQk9JZBLL1IHHKrQg0DzB5BIQAtAaAmAmQABBzA4A+QHmIfFvHuICYHHICYDjIAAS+IjkCYIhMDjQjYgvgoDBQgJAsgmAmIjkBMQAcCpiXBlQlWDhklEHQhygBhvARUgkdAF4gmXAAAQs4AAtFgqgEmMHEPsQgHgYAmgmQAAhMgNhJQgkjLDJAwQiiFwgTAAQAAAAAAAAQgBAAAAAAQAAgBAAAAQAAAAgBgBgEmJQEJ+g")
 	}.bind(this);
@@ -483,7 +483,7 @@ if (reversed == null) { reversed = false; }
 	this.shape.setTransform(709.5188,79.4723);
 
 	this.shape_1 = new cjs.Shape();
-	var sprImg_shape_1 = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_6"],0);
+	var sprImg_shape_1 = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_1"],0);
 	sprImg_shape_1.onload = function(){
 		this.shape_1.graphics.bf(sprImg_shape_1, null, new cjs.Matrix2D(1.144,0,0,1.144,-367.6,-313.4)).s().p("EgDpAw+QjLhOkdh9Qleiaimg6Qklhoj1gWQkmgbkDBaQkcBiigDVQgZAhgKALQgWAXgXAIQgVAIgcgDQgTgCgggIQkChDjxhKQgdgJgQgJQgXgOgIgUQgJgWALgpQAXhfAzh5IBdjSQB7kYBQkeQAghvAhiMIA6j9QA7kPASiLQAejlgbi3QgTiIg6ihQgkhkhSi5QhVjCgihdQg7ihgWiHQBigtB+iSQBNhaAWgXQA7g+A2gjQA6gmBRgcQAxgQBkgZQHUh2D8g8QGPhgFDhEQGKhTCIgmQEmhQDQhzQD6iLChjVQCxjpAOkCIAFg/QAEgjAMgYQATgnAwgeQAbgQBAgbQCyhKCZhyITIAAQAsA2BdBKQBxBYAoAwQA4BDAvB0QAaBBAxCFQBaDUDSD5QA5BDCBCNQB7CHA+BKQA0A/AgAuQAqA9AZA5QBECbgPEZIgNDkQgDCCAPBeQh4BAiqA1Qg3ASj4BEQi7AzhvAsQieA+hyBTQi8CJhxDhQhsDWgPD1QgPDmBDDxQA+DgB/DWQBzDCCpC9QCRCiDFCrQAkAfANAOQAaAbAMAbQASAmAAA1QAAAegJBBQgfDjgFDkgEAlhgYCQgPADgMALQgLAMgDAQQgCANAFANQAGANAKAIQAUAPAYgHQAZgIAIgXQAJgXgPgVQgNgVgagBIgKAAg")
 	}.bind(this);
@@ -494,14 +494,14 @@ if (reversed == null) { reversed = false; }
 	this.shape_2.setTransform(712.1438,80.1567);
 
 	this.shape_3 = new cjs.Shape();
-	var sprImg_shape_3 = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_6"],1);
+	var sprImg_shape_3 = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_1"],1);
 	sprImg_shape_3.onload = function(){
 		this.shape_3.graphics.bf(sprImg_shape_3, null, new cjs.Matrix2D(1.492,0,0,1.433,-392.8,-359.5)).s().p("EgGZA4LQhngDhQgYQhEgThIgpQg5gghIg0QjWiak/lDQjUjXgpgoQiRiOh3hjQgvgngOgOQghgfgTgeQgZgpgOg8QgGgcgLhRQg9m8jgmPQjhmPlbkbIiOhwQhVhEg1gyQiViNguiSQgUhAgGhTQgDg0ABhjIAHs+QAAgiAEgUQAFgdAPgTQAPgSAbgMQARgHAigJQCwgtElhiQFXhyB9gkQD+hKHDhgQH8hsDIg1QGIhnEoiHQFiihD/jfQCgiLBribQB5isAxi3QBDj7hHkBIcrAAQiHEZgeE2QggE/BVEmQA4DABxDOQBWCcCTDVQBUB4CrDwQCQDTBWCjQAqBPAPA7QAUBQgTBAQgTA9hAA+QhOBFglAjQgsAtgXAWQgpAmgjARQgwAYhJACIiAgCQjFABjEBoQiwBdiZCgQiICPhjCsQhkCsg4C9QhWEkANFhQAKElBRFlQANA6ADAaQAHAvgFAmQgIAygkBEQg8BvhnB4Qg/BIiFCFImOGNQhGBGgmAiQg/A3g6AhQhDAmhbAbQhBAShnATQknA3lRAYQheAHhAAAIgcAAgEAi8gTDQgGAKgCAMQgBAMAEALQAIAXAXAIQANAEAOgEQAOgDAKgKQAJgJADgOQADgOgEgNQgFgPgNgKQgNgJgQAAQgaABgPAUg")
 	}.bind(this);
 	this.shape_3.setTransform(484.4142,199.319);
 
 	this.shape_4 = new cjs.Shape();
-	var sprImg_shape_4 = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_6"],2);
+	var sprImg_shape_4 = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_1"],2);
 	sprImg_shape_4.onload = function(){
 		this.shape_4.graphics.bf(sprImg_shape_4, null, new cjs.Matrix2D(1.212,0,0,1.161,-391.9,-318.1)).s().p("EAOkAxtIgmgKQhKgUhdgfIilg5QhGgZgjgPQg5gYgpgdQg9gphPhdQiUi4hLhZQiGidh5hVQi7iDjughQjqghjdBIQjZBHivCiQitChheDTQgaA6gJAQQgXAngdAUQgcASgoAGQgbAEgwAAQj6gBjwgQQiAgJhQgMQhxgShYgiQhmgohMhEQhThKgkheQgSgygJhDQgQiIAhiiQAUhhA/jBQA/i+AUhkQAbiOAAi0QAAhvgPjWQgQjigPh1QgYi9guiSQgnh9hojcQhujpgmhvQg0iaAChyQACg9AVhpQAYh3AFgwQADgpABhOQAAhSADgkQAJiJA/hJQAkgsBJgnIB8hBQArgaBUg7QBLgwA+gFQAmgDA0ALIBaAVQCWAdDLgyQB1gdDphNQB2ghCogfQBggSDBggQFjg/DLhgQC4hXDBikQBxhgDbjeQDXjYB2hkQB9hpB6hIIfqAAQAMAWAKAaQAKAbAPA2QBKEHA6CpQBRDoBdC2QBtDUCICmQCXC2CzB4QAuAfATARQAgAeAJAhQAHAagGAhQgEAVgNAmQhmEtgrE9Qlsgjl2CnQlVCYkcEgQkwE0h9FVQhFC+gKDBQgKDNA7C2QAxCWByC1QBDBoCODNQAfAwBhCbQBPB/A0BJQCdDiCiB5QAjAaAMAMQAYAYAIAZQALAlgVA1QhSDSlTBbgEAjsgZYQgOADgKAIQgKAJgEANQgFANADANQADAMAHAIIAJAJIAJAGQAMAFAOgBQANgBALgJQALgIAFgMQAGgNgCgNQgCgNgJgLQgIgLgNgEQgIgEgJAAIgJABg")
 	}.bind(this);
@@ -512,7 +512,7 @@ if (reversed == null) { reversed = false; }
 	this.shape_5.setTransform(713.1917,80.466);
 
 	this.shape_6 = new cjs.Shape();
-	var sprImg_shape_6 = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_6"],3);
+	var sprImg_shape_6 = cjs.SpriteSheetUtils.extractFrame(ss["McCalgan_Project4_atlas_1"],3);
 	sprImg_shape_6.onload = function(){
 		this.shape_6.graphics.bf(sprImg_shape_6, null, new cjs.Matrix2D(1.488,0,0,1.429,-386.7,-392.9)).s().p("EgEwAykQibgejlhBIl9htQhDgSgegLQg0gUgigcQgdgYgbgpQgMgSggg6Qirktj+joQhGhAimiFQibh8hPhKQg3g1gigrQgsg4gWg4QgYg/gEhVQgCguAGhrQAJi6gHiDQgKisgpiKQhBjaiaixQiaixjOhgIiMg6QhUgigygfQhMgugSg5QgKgdAFgnQADgYAMguQBzm0AXnEQACgtAOgTQAPgTAsgLQJjilJ4hUQCZgUEygjQEPgiC5gmQD2gyDIhMQDlhXCzh9QDEiKCGi4QCPjFAwjaIAciDQAShKAfgvQAcgqA2gqQAfgZBCguIBchEQA2gmAsgSQA6gXBOgGQAtgDBhACQCjAEFGADQEcAHDLAcQA5AIAjAJQAxANAkAVQAiATAjAhQAWAWAlArQBSBcAqAzQBEBQAxBFQBUB2BeCsQA2BkBpDLQDFF3C1C2QA5A4AKANQAkApAPAmQAMAhADArQACAbgCAzQgQGcgvGRQkdANjoA3QkPBAjSB9QjoCLiXDTQigDigXD6QgWDrBtFCQAaBMBLDEQBCCsAfBlQAMAnAFAZQAHAjgEAeQgEAkgUApQgPAcgeApQhTByjqEGQjRDqhgCWQg2BXgKANQgnA3goAfQgrAihHAZIh8AoQhcAdi5BWQiyBShjAeQixA3jUAAQi4AAjTgqgEAkLgYuQgNADgKAJQgLAJgEANQgDANADANQADAOAJAJQAJAKAOADQANAEAMgEQAGgBAJgFIAMgLQALgOgBgSQAAgRgMgOQgIgKgNgEQgJgDgIAAIgJABg")
 	}.bind(this);
