@@ -19,28 +19,45 @@
 <script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
 <script src="McCalgan_Project4.js"></script>
 <script>
-function refit() {
-  window.scrollTo(0, 0);
-  window.dispatchEvent(new Event("resize"));
+var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+function init() {
+	canvas = document.getElementById("canvas");
+	anim_container = document.getElementById("animation_container");
+	dom_overlay_container = document.getElementById("dom_overlay_container");
+	var comp=AdobeAn.getComposition("415B33428A9C9C498A22393BDEBFD606");
+	var lib=comp.getLibrary();
+	var loader = new createjs.LoadQueue(false);
+	loader.addEventListener("fileload", function(evt){handleFileLoad(evt,comp)});
+	loader.addEventListener("complete", function(evt){handleComplete(evt,comp)});
+	var lib=comp.getLibrary();
+	loader.loadManifest(lib.properties.manifest);
 }
-
-// keep re-fitting for the first few seconds, because phones settle their screen size late
-function refitSoon() {
-  var count = 0;
-  var timer = setInterval(function () {
-    refit();
-    count++;
-    if (count >= 20) clearInterval(timer);   // 20 x 200ms = 4 seconds
-  }, 200);
+function handleFileLoad(evt, comp) {
+	var images=comp.getImages();	
+	if (evt && (evt.item.type == "image")) { images[evt.item.id] = evt.result; }	
 }
-
-window.addEventListener("load", refitSoon);
-window.addEventListener("pageshow", refitSoon);
-document.addEventListener("fullscreenchange", refitSoon);
-document.addEventListener("webkitfullscreenchange", refitSoon);
-window.addEventListener("orientationchange", refitSoon);
-if (window.visualViewport) {
-  window.visualViewport.addEventListener("resize", refit);
+function handleComplete(evt,comp) {
+	//This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
+	var lib=comp.getLibrary();
+	var ss=comp.getSpriteSheet();
+	var queue = evt.target;
+	var ssMetadata = lib.ssMetadata;
+	for(i=0; i<ssMetadata.length; i++) {
+		ss[ssMetadata[i].name] = new createjs.SpriteSheet( {"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames} )
+	}
+	exportRoot = new lib.McCalgan_Project4();
+	stage = new lib.Stage(canvas);	
+	//Registers the "tick" event listener.
+	fnStartAnimation = function() {
+		stage.addChild(exportRoot);
+		createjs.Ticker.framerate = lib.properties.fps;
+		createjs.Ticker.addEventListener("tick", stage);
+	}	    
+	//Code to support hidpi screens and responsive scaling.
+	AdobeAn.makeResponsive(true,'both',true,1,[canvas,anim_container,dom_overlay_container]);	
+	AdobeAn.compositionLoaded(lib.properties.id);
+	fnStartAnimation();
+	refitSoon();   // keep re-fitting for the first few seconds after the game is built
 }
 </script>
 <style>
@@ -73,12 +90,21 @@ if (window.visualViewport) {
 	</div>
 <script>
 function refit() {
+  window.scrollTo(0, 0);
   window.dispatchEvent(new Event("resize"));
 }
+
+// keep re-fitting for the first few seconds, because phones settle their screen size late
 function refitSoon() {
-  // phones report the new size late, so try a few times
-  [100, 300, 700].forEach(function (t) { setTimeout(refit, t); });
+  var count = 0;
+  var timer = setInterval(function () {
+    refit();
+    count++;
+    if (count >= 20) clearInterval(timer);   // 20 x 200ms = 4 seconds
+  }, 200);
 }
+
+window.addEventListener("pageshow", refitSoon);
 document.addEventListener("fullscreenchange", refitSoon);
 document.addEventListener("webkitfullscreenchange", refitSoon);
 window.addEventListener("orientationchange", refitSoon);
