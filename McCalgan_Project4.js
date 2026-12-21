@@ -1107,27 +1107,26 @@ if (reversed == null) { reversed = false; }
 		
 		// ================= START =================
 		function startGame() {
-			try {
-				var el = document.documentElement;
-				if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
-				if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
-			} catch (e) {}
 		    startBtn.removeEventListener("click", startGame);
-		    createjs.Sound.play("start");
-		    startBtn.visible = false;
-		    modeUI.visible = false;
 		
-		    if (realLife) {
-		        // no snares in real life mode: remove the one that is waiting
-		        for (var i = 0; i < obstacles.length; i++) {
-		            stage.removeChild(obstacles[i]);
-		        }
-		        obstacles = [];
-		        lifeFrames = 0;
-		        snareShown = false;
-		        deathFrames = Math.floor(randomBetween(120, 480));   // dies after 5 to 20 seconds
+		    // only go fullscreen on phones/tablets (touch screens), not laptops
+		    var isPhone = window.matchMedia("(pointer: coarse)").matches && navigator.maxTouchPoints > 0;
+		    if (isPhone) {
+		        try {
+		            var el = document.documentElement;
+		            if (el.requestFullscreen) {
+		                el.requestFullscreen().catch(function () {});
+		            } else if (el.webkitRequestFullscreen) {
+		                el.webkitRequestFullscreen();
+		            }
+		            if (screen.orientation && screen.orientation.lock) {
+		                screen.orientation.lock("landscape").catch(function () {});
+		            }
+		        } catch (e) {}
 		    }
 		
+		    createjs.Sound.play("start");
+		    startBtn.visible = false;
 		    playing = true;
 		    duiker.gotoAndPlay(1);
 		    createjs.Ticker.addEventListener("tick", gameLoop);
