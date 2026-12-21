@@ -1107,6 +1107,11 @@ if (reversed == null) { reversed = false; }
 		
 		// ================= START =================
 		function startGame() {
+			try {
+				var el = document.documentElement;
+				if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+				if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
+			} catch (e) {}
 		    startBtn.removeEventListener("click", startGame);
 		    createjs.Sound.play("start");
 		    startBtn.visible = false;
