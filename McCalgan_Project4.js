@@ -1107,8 +1107,6 @@ if (reversed == null) { reversed = false; }
 		
 		// ================= START =================
 		function startGame() {
-		    startBtn.removeEventListener("click", startGame);
-		
 		    // only go fullscreen on phones/tablets (touch screens), not laptops
 		    var isPhone = window.matchMedia("(pointer: coarse)").matches && navigator.maxTouchPoints > 0;
 		    if (isPhone) {
@@ -1125,8 +1123,22 @@ if (reversed == null) { reversed = false; }
 		        } catch (e) {}
 		    }
 		
+		    startBtn.removeEventListener("click", startGame);
 		    createjs.Sound.play("start");
 		    startBtn.visible = false;
+		    modeUI.visible = false;
+		
+		    if (realLife) {
+		        // no snares in real life mode: remove the one that is waiting
+		        for (var i = 0; i < obstacles.length; i++) {
+		            stage.removeChild(obstacles[i]);
+		        }
+		        obstacles = [];
+		        lifeFrames = 0;
+		        snareShown = false;
+		        deathFrames = Math.floor(randomBetween(120, 480));   // dies after 5 to 20 seconds
+		    }
+		
 		    playing = true;
 		    duiker.gotoAndPlay(1);
 		    createjs.Ticker.addEventListener("tick", gameLoop);
